@@ -1,0 +1,15 @@
+name: Auto-close Issues
+on:
+  issue_label:
+    types: [created, updated]
+    labels: [completed, wontfix]
+jobs:
+  close-issue:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Close issue
+        uses: actions/github-action@v2
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          issue-number: ${{ github.event.issue.number }}
+          state: closed
